@@ -1,0 +1,12 @@
+SetFactory("OpenCASCADE");
+Mesh.CharacteristicLengthMin = 0.6; Mesh.CharacteristicLengthMax = 4;
+Box(1) = {0,0,0, 30,30,2};
+Cylinder(2) = {0,0,0, 0,0,2, 5};
+BooleanDifference(3) = { Volume{1}; Delete; }{ Volume{2}; Delete; };
+hole() = Surface In BoundingBox{-0.1,-0.1,-0.1, 5.1,5.1,2.1};
+Field[1] = Distance; Field[1].SurfacesList = {hole()}; Field[2] = Threshold; Field[2].InField=1; Field[2].SizeMin=0.9; Field[2].SizeMax=4; Field[2].DistMin=0.5; Field[2].DistMax=18; Background Field = 2;
+Mesh.CharacteristicLengthExtendFromBoundary = 0;
+Physical Surface("sym_x") = Surface In BoundingBox{-0.01,-0.1,-0.1, 0.01,30.1,2.1};
+Physical Surface("sym_y") = Surface In BoundingBox{-0.1,-0.01,-0.1, 30.1,0.01,2.1};
+Physical Surface("load") = Surface In BoundingBox{29.99,-0.1,-0.1, 30.01,30.1,2.1};
+Physical Volume("plate") = {3};
