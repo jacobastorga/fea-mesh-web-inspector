@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-critical: var(--critical);
+  --color-good: var(--good);
+}
+
+:root {
+  color-scheme: light;
+  --page: #f4f5f6;
+  --surface: #ffffff;
+  --raised: #ebedef;
+  --line: #d5d9dd;
+  --ink: #191919;
+  --muted: #565c63;
+  --accent: #1b64be;
+  --critical: #b3261e;
+  --good: #0b6b1b;
+  --edge: #1c2126;
+  --plain: #aeb6be;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #111315;
+    --surface: #191919;
+    --raised: #262a2e;
+    --line: #363b40;
+    --ink: #efefef;
+    --muted: #a7adb4;
+    --accent: #84b9f3;
+    --critical: #ff9a94;
+    --good: #6fd37e;
+    --edge: #0c0e10;
+    --plain: #6b747d;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
