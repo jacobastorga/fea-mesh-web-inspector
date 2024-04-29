@@ -35,7 +35,7 @@ export function orbit(rotation: Rotation, dx: number, dy: number, speed = 0.008)
   const mix = (a: Vec3, b: Vec3, s: number, t: number): Vec3 => [a[0] * s + b[0] * t, a[1] * s + b[1] * t, a[2] * s + b[2] * t];
   const right = mix(r, f, cy, sy);
   const front = mix(f, r, cy, -sy);
-  return orthonormal([right, mix(u, front, cx, sx), front]);
+  return orthonormal([right, mix(u, front, cx, -sx), front]);
 }
 
 export const VIEWS: Record<string, Rotation> = {

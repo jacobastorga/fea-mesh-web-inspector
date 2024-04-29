@@ -83,6 +83,7 @@ export function App() {
     return () => abort.abort();
   }, [id, selection]);
 
+  const onSurface = useMemo(() => new Set(model?.surface.elements), [model]);
   const field = selection.kind === "result" ? model?.info.fields.find((f) => f.name === selection.field) : undefined;
   const motion = model?.info.fields.find((f) => f.name === "Displacement");
   // Follow the step of the result on screen, matched by time. Fields may be written
@@ -298,6 +299,7 @@ export function App() {
                 scale={palette.scale}
                 colors={palette.colors}
                 selected={marked}
+                visible={onSurface}
                 onSelect={(element) => setMarked(element === null ? NOTHING : new Set([element]))}
               />
             )}

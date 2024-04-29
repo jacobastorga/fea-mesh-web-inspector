@@ -7,6 +7,8 @@ interface Props {
   scale: Scale;
   colors: string[];
   selected: ReadonlySet<number>;
+  /** Elements with at least one face on the surface. */
+  visible: ReadonlySet<number>;
   onSelect: (element: number | null) => void;
 }
 
@@ -14,7 +16,7 @@ const WIDTH = 280;
 const HEIGHT = 120;
 const BASE = HEIGHT - 20;
 
-export function QualityPanel({ quality, scale, colors, selected, onSelect }: Props) {
+export function QualityPanel({ quality, scale, colors, selected, visible, onSelect }: Props) {
   const { counts, edges } = quality;
   const total = counts.reduce((a, b) => a + b, 0);
   const tallest = Math.max(...counts, 1);
@@ -63,13 +65,16 @@ export function QualityPanel({ quality, scale, colors, selected, onSelect }: Pro
               onClick={() => onSelect(selected.has(element) ? null : element)}
               className={`flex w-full cursor-pointer justify-between px-2 py-1 tabular-nums hover:bg-raised ${selected.has(element) ? "bg-raised font-medium" : ""}`}
             >
-              <span>Element {element}</span>
+              <span>
+                Element {element}
+                {!visible.has(element) && <span className="font-normal text-muted"> (inside)</span>}
+              </span>
               <span>{value === null ? "collapsed" : formatNumber(value)}</span>
             </button>
           </li>
         ))}
       </ol>
-      <p className="mt-2 mb-0 text-xs text-muted">Select one to mark it. Elements inside a solid have no visible face.</p>
+      <p className="mt-2 mb-0 text-xs text-muted">Select one to mark it on the model. Those inside have no face to mark.</p>
     </section>
   );
 }

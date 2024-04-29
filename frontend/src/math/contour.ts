@@ -63,7 +63,7 @@ export function niceScale(min: number, max: number, bands: number): Scale {
   }
   const raw = (max - min) / bands;
   const magnitude = 10 ** Math.floor(Math.log10(raw));
-  for (const factor of [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10, 12, 15, 20]) {
+  for (const factor of [1, 1.2, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 6, 7, 8, 9, 10, 12, 15, 20]) {
     const step = factor * magnitude;
     const low = Math.floor(min / step + 1e-9) * step;
     if (low + step * bands >= max - step * 1e-9) return { min: low, max: low + step * bands, bands };
